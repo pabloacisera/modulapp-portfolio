@@ -1,0 +1,45 @@
+# Tasks: Real-time notifications
+
+- [x] TASK-notif-1: Migration for `admin_notifications` table
+  - Assigned to: unassigned
+- [x] TASK-notif-2: `notifications` module with central `notifyAdmins()` function
+  - Depends on: TASK-notif-1
+  - Assigned to: unassigned
+- [x] TASK-notif-3: WebSocket Gateway (`@nestjs/websockets`) with JWT auth on handshake
+  - Depends on: TASK-notif-2, feature-admin-auth-core
+  - Assigned to: unassigned
+- [x] TASK-notif-4: `GET /admin/notifications?read=&page=` endpoint
+  - Depends on: TASK-notif-2
+  - Assigned to: unassigned
+- [x] TASK-notif-5: `notification.mark_read` event (propagated to same admin multi-tab)
+  - Depends on: TASK-notif-3
+  - Assigned to: unassigned
+- [x] TASK-notif-6: Integrate `notifyAdmins()` in: direct-purchase, quotes, complaints, low-stock (called from each module, no duplicated logic)
+  - Depends on: TASK-notif-2, TASK-directpurchase-7, TASK-quoteB-11, TASK-complaint-4, TASK-stock-8
+  - Assigned to: unassigned
+- [x] TASK-notif-7: `controllers/useNotifications.ts` (socket + sound queue with debounce)
+  - Depends on: TASK-notif-3
+  - Assigned to: unassigned
+- [x] TASK-notif-8: `views/NotificationBell` + `views/NotificationPanel`
+  - Depends on: TASK-notif-7
+  - Assigned to: unassigned
+- [x] TASK-notif-9: Sound asset selection and setup (~300-500ms, moderate volume) + persisted on/off preference
+  - Depends on: TASK-notif-7
+  - Assigned to: unassigned
+- [x] TASK-notif-10: Reconnection with backoff on WebSocket client
+  - Depends on: TASK-notif-7
+  - Assigned to: unassigned
+
+- [x] TASK-notif-test1: Unit tests for notification module logic
+  - Context: notifyAdmins() function must correctly format and dispatch notifications. Tests: notification creation with correct fields, mark_read propagation logic, sound debounce logic.
+  - Deliverable: `services/api-core/src/modules/notifications/**/*.spec.ts`
+  - Depends on: TASK-notif-5
+  - Assigned to: unassigned
+  - Done criteria: unit.notification.createIncludesCorrectFields, unit.notification.markRead.propagatesToAllTabs, unit.notification.sound.debouncePreventsSimultaneousPlayback. All pass.
+
+- [x] TASK-notif-test2: Integration tests for WebSocket and SSE event delivery
+  - Context: validates WebSocket connection with JWT handshake, event delivery to connected clients, mark_read sync across tabs, and SSE catalog events. Uses NestJS WebSocket test client.
+  - Deliverable: `services/api-core/src/modules/notifications/**/*.integration-spec.ts`
+  - Depends on: TASK-notif-10
+  - Assigned to: unassigned
+  - Done criteria: integration.notification.websocket.connectsWithValidJWT, integration.notification.websocket.rejectsWithoutJWT, integration.notification.websocket.receivesNewOrderEvent, integration.notification.websocket.receivesNewComplaintEvent, integration.notification.websocket.markReadSyncsAcrossTabs, integration.notification.sse.receivesPrototypeUpdatedEvent, integration.notification.sse.receivesPrototypeDeactivatedEvent. All pass.
