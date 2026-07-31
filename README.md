@@ -171,6 +171,15 @@ bash scripts/dev-up.sh
 | API Core (health)        | http://localhost:8080/health |
 | Payment Service (health) | http://localhost:8081/health |
 
+### Demo Credentials (Admin Dashboard)
+
+| Field    | Value                |
+| -------- | -------------------- |
+| Email    | `admin@modulapp.com` |
+| Password | `Password123456`     |
+
+> The admin account is auto-seeded on first startup (dev mode only). The dashboard includes sample data: 5 products, 4 orders (various states), 4 quotes, 3 complaints, and 6 supplies.
+
 ### Alternative: Docker-only (no local Node/Java)
 
 ```bash
