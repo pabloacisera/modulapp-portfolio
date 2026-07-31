@@ -1,8 +1,32 @@
 # ModulApp
 
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)
+![NestJS](https://img.shields.io/badge/NestJS-11-red?logo=nestjs)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?logo=prisma)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3-6DB33F?logo=springboot)
+![Docker](https://img.shields.io/badge/Docker-24-2496ED?logo=docker)
+![Tests](https://img.shields.io/badge/Tests-400+-4CAF50?logo=jest)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?logo=githubactions)
+
 **E-commerce platform for modular MDF furniture and event arches**, built with a microservices architecture. Supports two purchase flows: direct buy with PayPal checkout, and custom quote requests with admin approval workflow.
 
 Built during the Kiro Hackathon 2026 as a full-stack production-ready application.
+
+---
+
+## Screenshots
+
+<!-- TODO: Add screenshots/GIFs here -->
+<!-- ![Landing Page](./docs/screenshots/landing.png) -->
+<!-- ![Admin Dashboard](./docs/screenshots/admin-dashboard.png) -->
+<!-- ![Product Catalog](./docs/screenshots/catalog.png) -->
+<!-- ![Quote Management](./docs/screenshots/quotes.png) -->
+
+> Screenshots coming soon. The platform includes:
+>
+> - **Landing Page**: Public storefront with product catalog, real-time price/stock updates, and bilingual support
+> - **Admin Dashboard**: Full CRUD for catalog, order management, quote lifecycle, supply tracking, and real-time notifications
 
 ---
 

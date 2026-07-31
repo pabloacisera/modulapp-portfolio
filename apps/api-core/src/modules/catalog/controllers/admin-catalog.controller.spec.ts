@@ -265,10 +265,11 @@ describe('AdminCatalogController', () => {
     });
 
     it('throws BadRequestException if file too large', async () => {
+      protoRepo.findById.mockResolvedValue(mockPrototype);
       const file = {
         buffer: Buffer.from('data'),
         mimetype: 'image/png',
-        size: 10 * 1024 * 1024,
+        size: 60 * 1024 * 1024,
         originalname: 'huge.png',
       } as Express.Multer.File;
 

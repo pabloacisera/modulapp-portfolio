@@ -17,9 +17,18 @@ function makeOrder(status: Order['status'] = 'paid_pending_acceptance') {
 
 function makeProto(overrides = {}) {
   return new Prototype({
-    id: 'proto-1', name: 'A', description: 'd', category: 'arches',
-    priceUsd: 149.99, active: true, stockQty: 3, buildOnDemand: false,
-    estimatedDeliveryDays: 7, images: [], createdAt: new Date(), updatedAt: new Date(),
+    id: 'proto-1',
+    name: 'A',
+    description: 'd',
+    category: 'arches',
+    priceUsd: 149.99,
+    active: true,
+    stockQty: 3,
+    buildOnDemand: false,
+    estimatedDeliveryDays: 7,
+    images: [],
+    createdAt: new Date(),
+    updatedAt: new Date(),
     ...overrides,
   });
 }
@@ -29,14 +38,24 @@ function makeProto(overrides = {}) {
 describe('AcceptOrderUseCase', () => {
   let orderRepo: jest.Mocked<IOrderRepository>;
   let protoRepo: jest.Mocked<IPrototypeRepository>;
+  let deliveryRepo: jest.Mocked<
+    import('../../deliveries/repositories/delivery-tracking.repository.port').IDeliveryTrackingRepository
+  >;
   let useCase: AcceptOrderUseCase;
 
   beforeEach(() => {
-    orderRepo = { findById: jest.fn(), update: jest.fn(), save: jest.fn(),
-      findAll: jest.fn(), findByIdempotencyKey: jest.fn(),
-      findByPaymentServiceRef: jest.fn(), findHungPayments: jest.fn() } as any;
+    orderRepo = {
+      findById: jest.fn(),
+      update: jest.fn(),
+      save: jest.fn(),
+      findAll: jest.fn(),
+      findByIdempotencyKey: jest.fn(),
+      findByPaymentServiceRef: jest.fn(),
+      findHungPayments: jest.fn(),
+    } as any;
     protoRepo = { findById: jest.fn(), findAll: jest.fn(), save: jest.fn() } as any;
-    useCase = new AcceptOrderUseCase(orderRepo, protoRepo);
+    deliveryRepo = { save: jest.fn(), findAll: jest.fn(), findByOrderId: jest.fn() } as any;
+    useCase = new AcceptOrderUseCase(orderRepo, protoRepo, deliveryRepo);
   });
 
   it('integration.order.accept.deductsStockAndSetsETA', async () => {
@@ -50,13 +69,9 @@ describe('AcceptOrderUseCase', () => {
     await useCase.execute(order.id, new Date('2026-09-01'));
 
     // Verify stock was deducted
-    expect(protoRepo.save).toHaveBeenCalledWith(
-      expect.objectContaining({ stockQty: 2 }),
-    );
+    expect(protoRepo.save).toHaveBeenCalledWith(expect.objectContaining({ stockQty: 2 }));
     // Verify order transitioned to accepted
-    expect(orderRepo.update).toHaveBeenCalledWith(
-      expect.objectContaining({ status: 'accepted' }),
-    );
+    expect(orderRepo.update).toHaveBeenCalledWith(expect.objectContaining({ status: 'accepted' }));
   });
 
   it('unit.order.stockDeduction.onlyOnAcceptance — stock NOT deducted on non-acceptance', () => {
@@ -95,12 +110,19 @@ describe('RejectOrderUseCase', () => {
   let useCase: RejectOrderUseCase;
 
   beforeEach(() => {
-    orderRepo = { findById: jest.fn(), update: jest.fn(), save: jest.fn(),
-      findAll: jest.fn(), findByIdempotencyKey: jest.fn(),
-      findByPaymentServiceRef: jest.fn(), findHungPayments: jest.fn() } as any;
+    orderRepo = {
+      findById: jest.fn(),
+      update: jest.fn(),
+      save: jest.fn(),
+      findAll: jest.fn(),
+      findByIdempotencyKey: jest.fn(),
+      findByPaymentServiceRef: jest.fn(),
+      findHungPayments: jest.fn(),
+    } as any;
     paymentClient = { initiatePayment: jest.fn(), refund: jest.fn() } as any;
     emailService = {
-      sendPaymentConfirmation: jest.fn(), sendOrderRejection: jest.fn(),
+      sendPaymentConfirmation: jest.fn(),
+      sendOrderRejection: jest.fn(),
     } as any;
     useCase = new RejectOrderUseCase(orderRepo, paymentClient, emailService);
   });
@@ -119,13 +141,15 @@ describe('RejectOrderUseCase', () => {
     );
     expect(paymentClient.refund).toHaveBeenCalledWith(
       expect.objectContaining({
-        referenceId:     order.id,
-        reason:          'Out of materials',
+        referenceId: order.id,
+        reason: 'Out of materials',
         refundRequestId: `order-refund-${order.id}`,
       }),
     );
     expect(emailService.sendOrderRejection).toHaveBeenCalledWith(
-      order.customerEmail, order.id, 'Out of materials',
+      order.customerEmail,
+      order.id,
+      'Out of materials',
     );
   });
 
