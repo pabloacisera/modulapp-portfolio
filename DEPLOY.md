@@ -65,11 +65,11 @@ Copia tu `.env` actual y modifica los siguientes valores para producción.
 
 ```env
 # ─── URLs Públicas ─────────────────────────────────────────────────────────
-APP_PUBLIC_URL=https://modula.artisandevs.site
+APP_PUBLIC_URL=https://modula.artisancloud.online
 VITE_API_URL=/api
 
 # ─── CORS ─────────────────────────────────────────────────────────────────
-CORS_ORIGINS=https://modula.artisandevs.site
+CORS_ORIGINS=https://modula.artisancloud.online
 
 # ─── Redis (BullMQ — dentro de Docker Compose) ────────────────────────────
 # IMPORTANTE: En producción el host es "redis" (nombre del servicio Docker)
@@ -80,13 +80,13 @@ REDIS_HOST=redis
 PAYMENT_SERVICE_URL=http://payment-service:8081
 
 # ─── Admin Dashboard URL (para emails de registro) ────────────────────────
-ADMIN_DASHBOARD_URL=https://modula.artisandevs.site/admin
+ADMIN_DASHBOARD_URL=https://modula.artisancloud.online/admin
 
 # ─── PayPal ───────────────────────────────────────────────────────────────
 # Si vas a producción real: cambiar mode a "live" y usar credenciales live
 # Si sigues en sandbox, solo cambia la webhook URL:
 PAYPAL_MODE=sandbox
-PAYPAL_WEBHOOK_URL=https://modula.artisandevs.site/payments/webhooks/paypal
+PAYPAL_WEBHOOK_URL=https://modula.artisancloud.online/payments/webhooks/paypal
 ```
 
 ### Valores que DEBEN mantenerse (ya están correctos):
@@ -126,7 +126,7 @@ Asegúrate que tu `.env` contenga exactamente estas claves (con tus valores real
 
 ```env
 VITE_API_URL=/api
-APP_PUBLIC_URL=https://modula.artisandevs.site
+APP_PUBLIC_URL=https://modula.artisancloud.online
 DATABASE_URL=postgresql://USER:PASS@HOST:5432/postgres
 PAYMENT_DATABASE_URL=postgresql://USER:PASS@HOST:5432/postgres
 UPSTASH_REDIS_REST_URL=https://....upstash.io
@@ -138,7 +138,7 @@ PAYPAL_CLIENT_ID=...
 PAYPAL_CLIENT_SECRET=...
 PAYPAL_MODE=sandbox
 PAYPAL_WEBHOOK_ID=...
-PAYPAL_WEBHOOK_URL=https://modula.artisandevs.site/payments/webhooks/paypal
+PAYPAL_WEBHOOK_URL=https://modula.artisancloud.online/payments/webhooks/paypal
 PAYMENT_DB_REGION=us-east-2
 MAILJET_API_KEY=...
 MAILJET_API_SECRET=...
@@ -146,8 +146,8 @@ MAILJET_FROM_EMAIL=modulapp1@gmail.com
 MAILJET_FROM_NAME=modulapp
 WEBHOOK_SHARED_SECRET=...
 PAYMENT_SERVICE_URL=http://payment-service:8081
-CORS_ORIGINS=https://modula.artisandevs.site
-ADMIN_DASHBOARD_URL=https://modula.artisandevs.site/admin
+CORS_ORIGINS=https://modula.artisancloud.online
+ADMIN_DASHBOARD_URL=https://modula.artisancloud.online/admin
 SUPABASE_URL=https://....supabase.co
 SUPABASE_STORAGE_BUCKET=modulapp-receipts-dev
 SUPABASE_SERVICE_ROLE_KEY=...
@@ -163,7 +163,7 @@ REDIS_HOST=redis
 1. Ve a https://developer.paypal.com/dashboard/applications
 2. Selecciona tu aplicación (sandbox o live)
 3. Sección **Webhooks** → Edit/Add webhook
-4. **Webhook URL:** `https://modula.artisandevs.site/payments/webhooks/paypal`
+4. **Webhook URL:** `https://modula.artisancloud.online/payments/webhooks/paypal`
 5. **Events to subscribe:**
    - `CHECKOUT.ORDER.APPROVED`
    - `PAYMENT.CAPTURE.COMPLETED`
@@ -179,8 +179,8 @@ REDIS_HOST=redis
 
 PayPal redirige al usuario a estas URLs después del pago:
 
-- Éxito: `https://modula.artisandevs.site/checkout/success`
-- Cancelado: `https://modula.artisandevs.site/checkout/cancel`
+- Éxito: `https://modula.artisancloud.online/checkout/success`
+- Cancelado: `https://modula.artisancloud.online/checkout/cancel`
 
 Estas URLs se construyen automáticamente desde `APP_PUBLIC_URL` en el código del
 payment-service. No necesitas configurar nada extra si `APP_PUBLIC_URL` es correcto.
@@ -220,11 +220,11 @@ En la configuración del tunnel, agrega un **Public Hostname**:
 | Campo     | Valor                            |
 | --------- | -------------------------------- |
 | Subdomain | (vacío o `www` según tu dominio) |
-| Domain    | `modula.artisandevs.site`        |
+| Domain    | `modula.artisancloud.online`        |
 | Type      | HTTP                             |
 | URL       | `localhost:80`                   |
 
-Esto le dice a Cloudflare: "todo el tráfico HTTPS de `modula.artisandevs.site`
+Esto le dice a Cloudflare: "todo el tráfico HTTPS de `modula.artisancloud.online`
 debe reenviarse al puerto 80 de la instancia EC2 donde corre Nginx."
 
 ### 4.3 Verificar DNS
@@ -491,7 +491,7 @@ EOF
 ### 10.3 Verificar que funciona
 
 Una vez la app esté arriba (paso 11), prueba login en:
-`https://modula.artisandevs.site/admin` con:
+`https://modula.artisancloud.online/admin` con:
 
 - Email: `admin@modulapp.com`
 - Password: el que elegiste
@@ -569,7 +569,7 @@ curl http://<IP>/health
 ### 12.2 Health check vía dominio (Cloudflare Tunnel)
 
 ```bash
-curl https://modula.artisandevs.site/health
+curl https://modula.artisancloud.online/health
 # Esperado: {"status":"ok"}
 ```
 
@@ -577,19 +577,19 @@ curl https://modula.artisandevs.site/health
 
 ```bash
 # Landing (homepage)
-curl -s -o /dev/null -w "%{http_code}" https://modula.artisandevs.site/
+curl -s -o /dev/null -w "%{http_code}" https://modula.artisancloud.online/
 # Esperado: 200
 
 # Admin dashboard
-curl -s -o /dev/null -w "%{http_code}" https://modula.artisandevs.site/admin/
+curl -s -o /dev/null -w "%{http_code}" https://modula.artisancloud.online/admin/
 # Esperado: 200
 
 # API Core
-curl https://modula.artisandevs.site/api/health
+curl https://modula.artisancloud.online/api/health
 # Esperado: {"status":"ok"}
 
 # Payment service
-curl https://modula.artisandevs.site/payments/health
+curl https://modula.artisancloud.online/payments/health
 # Esperado: 200 o {"status":"UP"}
 ```
 
@@ -619,7 +619,7 @@ puede haber fallado en la verificación. Verifica:
 1. Ve a https://developer.paypal.com/dashboard/applications → tu app
 2. **Webhooks** → verifica que el URL es:
    ```
-   https://modula.artisandevs.site/payments/webhooks/paypal
+   https://modula.artisancloud.online/payments/webhooks/paypal
    ```
 3. Haz click en **Test** (simulador) para verificar que el endpoint responde
 4. Si el test falla, revisa:
